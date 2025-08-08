@@ -1,0 +1,441 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital@0;1&display=swap');
+
+/* Basic Reset & Body Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', serif; /* Elegant font for body text */
+    line-height: 1.6;
+    color: #333; /* Dark grey for readability */
+    background-color: #FFF0E0; /* Very light peach background for the whole page */
+}
+
+/* Header - Samy Boutique Title */
+.hero {
+    background-color: #FFDAB9; /* Main peach color */
+    color: #4A2B1A; /* Darker brown-peach for contrast */
+    text-align: center;
+    padding: 3rem 1rem 1.5rem; /* Ajuste del padding inferior para dar espacio a los iconos */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    display: flex; /* Usar flexbox para centrar el contenido del header */
+    flex-direction: column; /* Apilar elementos verticalmente */
+    align-items: center; /* Centrar horizontalmente */
+}
+
+/* Contenedor para el título y el logo */
+.title-and-logo-container {
+    position: relative; /* Para posicionar el logo absolutamente dentro de este contenedor */
+    width: 100%; /* Ocupar todo el ancho disponible */
+    margin-bottom: 1rem; /* Espacio debajo del contenedor y antes de los iconos sociales */
+    display: flex; /* Usar flexbox para centrar el título */
+    justify-content: center; /* Centrar horizontalmente el título */
+    align-items: center; /* Alinear verticalmente los ítems */
+}
+
+.site-title {
+    font-family: 'Playfair Display', serif; /* Elegant font for the title */
+    font-size: 3.5rem; /* Larger font for desktop */
+    font-weight: 700;
+    letter-spacing: 0.15rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0; /* Eliminar margen inferior para que no interfiera con el logo */
+    white-space: nowrap; /* Evita que el texto del título se rompa */
+}
+
+/* Estilos ESPECÍFICOS para el CONTENEDOR del logo (el div con clase .logo-click-area) */
+.logo-click-area {
+    height: 150px; /* Tamaño del área clicable para el logo */
+    width: 150px;
+    border-radius: 50%; /* Hacer el contenedor circular */
+    background-color: white; /* Fondo blanco para el círculo */
+    padding: 5px; /* Pequeño padding dentro del círculo para el logo */
+    position: absolute; /* Posicionamiento absoluto */
+    left: calc(50% + 280px); /* Posición a la derecha del título */
+    transform: translateX(-30%); /* Ajuste fino de posicionamiento */
+    z-index: 2; /* Asegura que esté por encima del título */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Sombra sutil para el círculo */
+    display: flex; /* Para centrar la imagen del logo dentro */
+    justify-content: center;
+    align-items: center;
+    cursor: pointer; /* Indica que es clicable */
+    overflow: hidden; /* Muy importante para recortar la imagen al círculo */
+}
+
+/* Estilos ESPECÍFICOS para la IMAGEN dentro del contenedor del logo */
+.logo-click-area .logo {
+    height: 100%; /* La imagen ocupa el 100% del alto de su contenedor (.logo-click-area) */
+    width: 100%; /* La imagen ocupa el 100% del ancho de su contenedor (.logo-click-area) */
+    border-radius: 50%; /* Esto asegura que la imagen en sí sea circular */
+    object-fit: contain; /* La imagen se escalará para caber completamente sin recortarse */
+    /* Resetea cualquier estilo que pueda venir de otras reglas genéricas */
+    position: static;
+    transform: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    background-color: transparent;
+}
+
+
+/* Estilos para la sección de redes sociales */
+.social-media {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Para alinear el número de teléfono */
+    gap: 1.5rem; /* Espacio entre los iconos y el número */
+    margin-top: 1rem; /* Espacio arriba de los iconos */
+    position: relative; /* Para posicionar el número de teléfono */
+}
+
+.social-media a {
+    color: #4A2B1A; /* Color del icono (casi negro/marrón oscuro) */
+    font-size: 2.2rem; /* Tamaño del icono */
+    border: 2px solid #4A2B1A; /* Borde negro */
+    border-radius: 50%; /* Para hacerlos circulares */
+    width: 50px; /* Ancho del círculo */
+    height: 50px; /* Alto del círculo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none; /* Quita el subrayado de los enlaces */
+    transition: all 0.3s ease; /* Transición suave para hover */
+}
+
+.social-media a:hover {
+    background-color: #4A2B1A; /* Fondo al pasar el ratón */
+    color: #FFDAB9; /* Color del icono al pasar el ratón */
+    transform: translateY(-3px); /* Pequeño efecto de elevación */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para el contenedor del número de teléfono */
+.phone-number-display {
+    background-color: #4A2B1A; /* Fondo del cuadro del número */
+    color: #FFDAB9; /* Color del texto del número */
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    white-space: nowrap; /* Evita que el texto se rompa */
+    opacity: 0; /* Inicialmente oculto */
+    visibility: hidden; /* Oculto para lectores de pantalla también */
+    transform: translateX(-20px); /* Para la animación de entrada */
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    position: absolute; /* Posicionamiento absoluto respecto a .social-media */
+    left: calc(50% + 100px); /* Ajusta esto para moverlo más a la derecha. 50% del padre + un offset. */
+    z-index: 5; /* Para que esté por encima de otros elementos si es necesario */
+}
+
+.phone-number-display.active {
+    opacity: 1; /* Mostrar al activarse */
+    visibility: visible;
+    transform: translateX(0); /* Posición final */
+}
+
+
+/* Product Grid Layout */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid columns */
+    gap: 1.5rem; /* Space between cards */
+    padding: 1rem;
+    max-width: 1200px; /* Max width for the grid */
+    margin: 0 auto; /* Center the grid */
+}
+
+/* Product Card Styling */
+.product-card {
+    background-color: #FFEDE4; /* Lighter peach for card background */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column; /* Stack image and description */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Contenedor principal para la imagen de los PRODUCTOS. Define la altura total de la sección de imagen. */
+.product-card .product-image-container { /* Especificidad para que no afecte al logo */
+    height: 250px; /* Altura fija para todas las áreas de imagen */
+    display: flex; /* Para centrar el product-image-wrapper */
+    justify-content: center; /* Centrar horizontalmente el wrapper */
+    align-items: center; /* Centrar verticalmente el wrapper */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    background-color: transparent; /* El fondo transparente permite ver el color de la tarjeta */
+    cursor: pointer;
+    overflow: hidden; /* Asegura que nada se desborde */
+    padding: 0; /* Asegurar que no tenga padding indeseado de otras reglas */
+}
+
+/* Contenedor para el fondo blanco y la imagen de los PRODUCTOS */
+.product-image-wrapper {
+    background-color: #fff; /* El color blanco del cuadro */
+    border-radius: 8px; /* Redondeo de las esquinas del cuadro blanco */
+    padding: 10px; /* Padding generoso para el espacio blanco alrededor de la imagen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%; /* Hacer el cuadro blanco más ancho */
+    height: calc(100% - 20px); /* Ajustar la altura para el padding */
+    max-width: 90%; /* Limitar el ancho máximo del cuadro blanco dentro del contenedor */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Sombra sutil para el recuadro blanco */
+}
+
+.product-card img { /* Estilos para la imagen dentro de la tarjeta de producto */
+    width: auto; /* Permite que la imagen mantenga su ancho original o se ajuste */
+    height: 100%; /* La imagen toma el 100% de la altura de su contenedor (.product-image-wrapper) */
+    max-width: 100%; /* FUNDAMENTAL: Asegura que la imagen no se desborde horizontalmente del wrapper */
+    object-fit: contain; /* La imagen se escalará para caber completamente dentro del wrapper sin recortarse y manteniendo su aspecto. */
+    display: block;
+    border-radius: 0; /* Asegurar que no se haga circular accidentalmente */
+}
+
+.product-description {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-description h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #8B4513;
+    margin-bottom: 0.5rem;
+}
+
+.product-description p {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: #555;
+}
+
+.product-description p:last-child {
+    margin-bottom: 0;
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    background-color: #FFDAB9;
+    color: #4A2B1A;
+    font-size: 0.9rem;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* --- LIGHTBOX STYLES --- */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    opacity: 0; /* Para la animación de entrada/salida */
+    transition: opacity 0.3s ease;
+}
+
+.lightbox-content {
+    margin: auto;
+    display: block;
+    max-width: 95%;
+    max-height: 95%;
+    width: auto;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    transform: scale(0.8); /* Para la animación de "zoom" */
+    opacity: 0;
+    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    object-fit: contain; /* Asegura que la imagen se ajuste y calce */
+}
+
+.lightbox.active {
+    display: flex; /* Cambiar a flex para centrar */
+    opacity: 1;
+}
+
+.lightbox.active .lightbox-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Adjustments for Tablets (smaller desktops) */
+@media (max-width: 992px) {
+    .site-title {
+        font-size: 3rem;
+    }
+    .logo-click-area { /* Ajustar tamaño y posición del contenedor del logo en tablets */
+        height: 90px; /* Ajustar tamaño del logo en tablets */
+        width: 90px;
+        left: calc(50% + 200px); /* Ajustar posición en tablets */
+    }
+    .social-media {
+        gap: 1rem; /* Reducir el espacio entre iconos en tablets */
+    }
+    .social-media a {
+        font-size: 1.8rem;
+        width: 45px;
+        height: 45px;
+    }
+    .phone-number-display {
+        left: calc(50% + 90px); /* Ajustar posición en tablets */
+        font-size: 1.1rem;
+        padding: 6px 12px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.2rem;
+    }
+    .product-card .product-image-container { /* Especificidad para tablets */
+        height: 220px;
+    }
+    .product-image-wrapper {
+        padding: 8px; /* Ajustado para tablets */
+        width: 85%; /* Ajustado para tablets */
+        height: calc(100% - 16px);
+        max-width: 90%;
+    }
+}
+
+/* Adjustments for Mobile Phones */
+@media (max-width: 768px) {
+    .hero {
+        padding: 2rem 0.8rem 1rem; /* Ajuste del padding inferior para móviles */
+    }
+    .title-and-logo-container {
+        flex-direction: column; /* Apilar título y logo en móviles */
+        margin-bottom: 0.8rem;
+    }
+    .site-title {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem; /* Espacio entre título y logo en móviles */
+    }
+    .logo-click-area { /* Ajustar tamaño del contenedor del logo en móviles */
+        height: 70px; /* Ajustar tamaño del logo en móviles */
+        width: 70px;
+        position: static; /* Quitar posicionamiento absoluto para que se apile normalmente */
+        transform: none; /* Quitar transform */
+        margin-left: 0; /* Quitar margen */
+        margin-top: 10px; /* Añadir espacio si se apila */
+        box-shadow: none; /* Quitar sombra si no se desea apilado */
+        background-color: transparent; /* Quitar fondo blanco si se apila */
+        padding: 0; /* Quitar padding si se apila */
+    }
+    .logo-click-area .logo { /* Asegurar que la imagen del logo ocupe todo el espacio en el contenedor para móviles */
+        height: 100%;
+        width: 100%;
+    }
+    .social-media {
+        flex-wrap: wrap; /* Permitir que los elementos se envuelvan si no hay espacio */
+        gap: 0.8rem; /* Espacio reducido para móviles */
+    }
+    .social-media a {
+        font-size: 1.5rem;
+        width: 40px;
+        height: 40px;
+    }
+    .phone-number-display {
+        position: static; /* Volver a posicionamiento normal en móviles */
+        margin-top: 10px; /* Espacio si se envuelve */
+        width: auto; /* Ancho automático */
+        left: auto; /* Quitar posicionamiento fijo */
+        transform: none; /* Quitar transform para la animación */
+        text-align: center;
+        flex-basis: 100%; /* Ocupar todo el ancho disponible */
+        font-size: 1rem;
+        padding: 5px 10px;
+    }
+    .product-grid {
+        grid-template-columns: 1fr;
+        padding: 0.8rem;
+        gap: 1rem;
+    }
+    .product-card .product-image-container { /* Especificidad para móviles */
+        height: 180px;
+    }
+    .product-image-wrapper {
+        padding: 6px; /* Ajustado para móviles */
+        width: 90%; /* Ajustado para móviles */
+        height: calc(100% - 12px);
+        max-width: 95%;
+    }
+    .product-description h3 {
+        font-size: 1.2rem;
+    }
+    .product-description p {
+        font-size: 0.9rem;
+    }
+    .close-button {
+        font-size: 30px;
+        top: 10px;
+        right: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-title {
+        font-size: 2rem;
+    }
+    .logo-click-area { /* Ajustar tamaño del contenedor del logo en móviles muy pequeños */
+        height: 60px; /* Ajustar tamaño del logo en móviles muy pequeños */
+        width: 60px;
+    }
+    .social-media a {
+        font-size: 1.3rem;
+        width: 35px;
+        height: 35px;
+    }
+    .product-card .product-image-container { /* Especificidad para móviles muy pequeños */
+        height: 150px;
+    }
+    .product-image-wrapper {
+        padding: 4px; /* Ajustado para móviles muy pequeños */
+        width: 95%; /* Ajustado para móviles muy pequeños */
+        height: calc(100% - 8px);
+        max-width: 100%;
+    }
+    .product-description {
+        padding: 1rem;
+    }
+}
